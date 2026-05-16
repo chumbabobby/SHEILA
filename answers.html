@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Answers</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 24px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: linear-gradient(rgba(22, 4, 27, 0.42), rgba(22, 4, 27, 0.52)), url('public/bgg.jpeg') center / cover no-repeat;
+        }
+
+        .page-content {
+            width: min(100%, 1100px);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .page-title {
+            text-align: center;
+            padding: 20px 24px;
+            border-radius: 24px;
+            background: rgba(255, 248, 252, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            box-shadow: 0 20px 60px rgba(34, 8, 44, 0.28);
+        }
+
+        .page-title h1 {
+            margin-bottom: 0;
+            letter-spacing: 0.04em;
+        }
+
+        .heart {
+            color: #e11d48;
+        }
+
+        .answers-layout {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .answer-card {
+            min-height: 320px;
+            padding: 38px 32px;
+            border-radius: 28px;
+            background-image: linear-gradient(rgba(255, 248, 252, 0.78), rgba(255, 248, 252, 0.85)), url('public/bo.jpeg');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            box-shadow: 0 20px 60px rgba(34, 8, 44, 0.35);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .recommendations {
+            padding: 34px 30px;
+            border-radius: 28px;
+            background-image: linear-gradient(rgba(255, 248, 252, 0.78), rgba(255, 248, 252, 0.85)), url('public/bo.jpeg');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            box-shadow: 0 20px 60px rgba(34, 8, 44, 0.35);
+        }
+
+        .recommendations h2 {
+            color: #bc0f86;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .final-link-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .final-link-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: linear-gradient(135deg, #bc0f86, #e11d48);
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            box-shadow: 0 16px 35px rgba(91, 13, 67, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .final-link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 22px 42px rgba(91, 13, 67, 0.35);
+            text-decoration: none;
+        }
+
+        .recommendation-list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .recommendation-item {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            text-align: left;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .photo-section {
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .photo-section.woman-photo {
+            background-image: linear-gradient(rgba(188, 15, 134, 0.18), rgba(188, 15, 134, 0.18)), url('public/bo.jpeg');
+        }
+
+        .photo-section.man-photo {
+            background-image: linear-gradient(rgba(49, 65, 160, 0.18), rgba(49, 65, 160, 0.18)), url('public/me.jpeg');
+            background-position: center 18%;
+        }
+
+        .recommendation-item h3 {
+            color: #8f0b72;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .recommendation-item p {
+            margin-bottom: 0;
+            font-size: 0.98rem;
+        }
+
+        .recommendation-copy {
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #bc0f86;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 14px;
+        }
+
+        p {
+            color: #5b2d3d;
+            line-height: 1.8;
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #8f0b72;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 980px) {
+            .answers-layout {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .recommendation-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .answers-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .answer-card {
+                min-height: auto;
+            }
+
+            .recommendation-item {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-section {
+                min-height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page-content">
+        <section class="page-title">
+            <h1>Boyfriend Application Form <span class="heart">&#10084;</span></h1>
+        </section>
+
+        <section class="answers-layout">
+            <section class="answer-card">
+                <h1>Position</h1>
+                <p><strong>Position:</strong> Boyfriend</p>
+                <p><strong>Company:</strong> Me Incorporated</p>
+                <p><strong>Location:</strong> In my business 24/7</p>
+                <a href="SHEILA.html">Go back</a>
+            </section>
+
+            <section class="answer-card">
+                <h1>Personal Info</h1>
+                <p><strong>Full Name:</strong> ELI KIPROP</p>
+                <p><strong>Age:</strong> 20</p>
+                <p><strong>Height:</strong> 5'6</p>
+                <p><strong>Star Sign:</strong> leo</p>
+                <p><strong>Instagram or TikTok:</strong> chumbabobby</p>
+            </section>
+
+            <section class="answer-card">
+                <h1>Experience</h1>
+                <p><strong>1.</strong> Have you ever dated a baddie before?</p>
+                <p>Yes </p>
+                <p><strong>2.</strong> Years of relationship experience: 2</p>
+                <p><strong>3.</strong> Biggest green flag:quick replies </p>
+                <p><strong>4.</strong> Biggest red flag, be honest: late replies i.e 1 day</p>
+            </section>
+
+            <section class="answer-card">
+                <h1>Qualifications</h1>
+                <p><strong>1.</strong> Can you communicate properly instead of disappearing?</p>
+                <p>Yes </p>
+                <p><strong>2.</strong> Rate your music taste out of 10:  6</p>
+                <p><strong>3.</strong> Can you take pictures of me properly?</p>
+                <p>Absolutely</p>
+            </section>
+
+            <section class="answer-card">
+                <h1>More Questions</h1>
+                <p><strong>4.</strong> Will you match my energy?</p>
+                <p>What energy?</p>
+                <p><strong>Final Question:</strong> Why should I choose you?</p>
+                <p>DAAAAMN, uuuuum  cause am the best choice.</p>
+                <p><strong>Bonus:</strong> Are you willing to be obsessed with me respectfully?</p>
+                <p> Definitely </p>
+            </section>
+
+            <section class="answer-card">
+                <h1>Terms & Agreement</h1>
+                <p>Replies may take 3 to 5 business days.</p>
+                <p>Rejection is possible.</p>
+                <p>Competition is high.</p>
+                <p>Being dry will lead to immediate disqualification.</p>
+                <p><strong>Submit:</strong> In my DMs</p>
+            </section>
+        </section>
+
+        <section class="final-link-wrap">
+            <a class="final-link-button" href="last-link.html">open</a>
+        </section>
+
+        <section class="recommendations">
+            <h2>Affirmations</h2>
+            <div class="recommendation-list">
+                <article class="recommendation-item">
+                    <div class="photo-section man-photo"></div>
+                    <div class="recommendation-copy">
+                        <h3>Bobby</h3>
+                        <p>Promise to love to the fullest ❣️</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
